@@ -1,0 +1,61 @@
+/* Deliberately-broken legacy board styles: fixed pixel width, no wrapping,
+   bars share one lane so they overlap. This exists only to reproduce the
+   pre-fix failure modes for the acceptance comparison. */
+
+body {
+  margin: 0;
+  background: #0b1220;
+  color: #e8eef9;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.legacy-topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 16px; background: #101d33; border-bottom: 1px solid #26385a;
+  font-size: 14px;
+}
+.legacy-badge {
+  font-size: 11px; padding: 3px 8px; border-radius: 999px;
+  background: #3a1620; color: #ffb4bd; border: 1px solid #6b2230;
+}
+.legacy-loading { padding: 40px; color: #9fb0cb; }
+
+/* The offender: hard-coded wide tracks that ignore the viewport, so the whole
+   page grows a horizontal scrollbar on desktop and mobile alike. */
+.legacy-main {
+  padding: 12px;
+  /* NO overflow-x clip: the oversized fixed-width content pushes the document
+     itself wider than the viewport -> a page-level horizontal scrollbar. */
+  min-width: 1240px;
+}
+.legacy-island {
+  width: 1220px;          /* hard-coded px, ignores viewport */
+  margin-bottom: 12px;
+  background: #121f36;
+  border: 1px solid #26385a;
+  border-radius: 10px;
+  padding: 10px;
+}
+.legacy-island h3 { margin: 0 0 8px; font-size: 14px; }
+
+.legacy-lanes {
+  position: relative;
+  width: 1200px;          /* hard-coded px */
+  height: 22px;           /* a single shared lane -> bars overlap */
+  background: #17263f;
+  border-radius: 6px;
+  overflow: visible;      /* let overlapping bars bleed over neighbours */
+}
+
+.legacy-bar {
+  position: absolute;
+  top: 0;
+  height: 22px;           /* all bars in the same vertical band */
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #04121f;
+  padding: 0 4px;
+  white-space: nowrap;
+  overflow: visible;      /* text spills out of the bar, more overlap */
+  display: flex; align-items: center;
+}

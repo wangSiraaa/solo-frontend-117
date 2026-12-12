@@ -1,0 +1,21 @@
+# Dependencies (manifest + lock file stay in the repo)
+node_modules/
+
+# Build output and test/runtime residue
+dist/
+build/
+coverage/
+test-results/
+playwright-report/
+blob-report/
+.cache/
+.tmp/
+tmp/
+*.log
+*.trace
+*.zip
+*.har
+.DS_Store
+
+# Never commit generated screenshots/traces from local verification
+artifacts/

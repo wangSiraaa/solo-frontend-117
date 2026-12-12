@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <title>枢纽值机岛时段排布看板</title>
+  <link rel="stylesheet" href="/src/base.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">▦</span>
+        <div class="brand-text">
+          <strong>枢纽值机岛运行中心</strong>
+          <span class="brand-sub">HUB CHECK-IN ISLAND OPS</span>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span id="gen-badge" class="badge badge-gen" title="当前排班代次">排班代次 —</span>
+        <button id="btn-toggle" type="button" class="btn btn-primary" hidden>进入时段看板</button>
+      </div>
+    </header>
+
+    <main class="main">
+      <section id="guide" class="view guide" aria-label="航站楼值机岛导览">
+        <div class="guide-head">
+          <div class="guide-head-text">
+            <h1>值机岛导览</h1>
+            <p class="muted">航站楼值机岛总览。点选任一值机岛，或点右侧按钮，进入全天时段排布看板。</p>          </div>
+          <button id="btn-enter" type="button" class="btn btn-primary btn-lg">
+            进入时段看板 <span aria-hidden="true">→</span>
+          </button>
+        </div>
+        <div id="guide-sections" class="guide-sections"></div>
+        <div id="guide-loading" class="state-block">
+          <span class="spinner" aria-hidden="true"></span>
+          <span>正在加载值机岛导览…</span>
+        </div>
+        <div id="guide-error" class="state-block state-error" hidden></div>
+      </section>
+
+      <section id="board" class="view board" aria-label="值机岛时段看板" hidden></section>
+    </main>
+
+    <footer class="footer">
+      <span>单机独立运行 · 仅源代码与依赖清单 · 无构建产物</span>
+      <span id="foot-note" class="muted"></span>
+    </footer>
+  </div>
+
+  <div id="modal-root"></div>
+  <script type="module" src="/src/app.js"></script>
+</body>
+</html>

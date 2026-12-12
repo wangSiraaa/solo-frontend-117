@@ -1,0 +1,20 @@
+{
+  "name": "hub-checkin-island-board",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Hub airport check-in island time-slot board with a counter reassignment backend. Single-machine, source-only.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "legacy": "node server/index.js --legacy-demo",
+    "test": "npm run test:backend && npm run test:e2e",
+    "test:backend": "node --test tests/backend.test.js",
+    "test:e2e": "node tests/e2e.spec.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.55.0"
+  }
+}
